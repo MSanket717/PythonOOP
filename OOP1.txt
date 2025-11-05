@@ -1,0 +1,192 @@
+🧩 1. OOP Basics
+
+OOP (Object-Oriented Programming) is a way of structuring code using classes and objects.
+
+Class → Blueprint for creating objects
+
+Object → Instance of a class
+
+Attributes → Variables inside a class
+
+Methods → Functions inside a class
+
+✅ Example 1: Creating a Simple Class
+class Person:
+    # Constructor (initializer)
+    def __init__(self, name, age):
+        self.name = name
+        self.age = age
+
+    # Method
+    def greet(self):
+        print(f"Hello, my name is {self.name} and I am {self.age} years old.")
+
+# Create object
+p1 = Person("Alice", 25)
+p1.greet()  # Output: Hello, my name is Alice and I am 25 years old.
+
+🧱 2. Class Attributes vs Instance Attributes
+class Dog:
+    species = "Canine"   # Class attribute
+
+    def __init__(self, name):
+        self.name = name  # Instance attribute
+
+dog1 = Dog("Buddy")
+dog2 = Dog("Charlie")
+
+print(dog1.name)     # Output: Buddy
+print(dog2.name)     # Output: Charlie
+print(dog1.species)  # Output: Canine
+
+⚙️ 3. Instance Methods, Class Methods, and Static Methods
+class MathUtils:
+    def instance_method(self):
+        print("Instance method called")
+
+    @classmethod
+    def class_method(cls):
+        print("Class method called")
+
+    @staticmethod
+    def static_method():
+        print("Static method called")
+
+obj = MathUtils()
+obj.instance_method()  # Output: Instance method called
+MathUtils.class_method()  # Output: Class method called
+MathUtils.static_method()  # Output: Static method called
+
+🧬 4. Encapsulation (Data Hiding)
+
+We can make variables private using underscores (_ or __).
+
+class Account:
+    def __init__(self, balance):
+        self.__balance = balance  # private attribute
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def get_balance(self):
+        return self.__balance
+
+acc = Account(1000)
+acc.deposit(500)
+print(acc.get_balance())  # Output: 1500
+
+🧩 5. Inheritance
+
+A class can inherit from another class to reuse or extend functionality.
+
+class Animal:
+    def speak(self):
+        print("Animal speaks")
+
+class Dog(Animal):
+    def speak(self):
+        print("Woof!")
+
+dog = Dog()
+dog.speak()  # Output: Woof!
+
+🔁 6. super() and Method Overriding
+class Parent:
+    def show(self):
+        print("This is the parent class")
+
+class Child(Parent):
+    def show(self):
+        super().show()  # call parent method
+        print("This is the child class")
+
+obj = Child()
+obj.show()
+# Output:
+# This is the parent class
+# This is the child class
+
+🔄 7. Polymorphism
+
+Different classes can define the same method name but behave differently.
+
+class Cat:
+    def sound(self):
+        print("Meow")
+
+class Dog:
+    def sound(self):
+        print("Woof")
+
+for animal in [Cat(), Dog()]:
+    animal.sound()
+# Output:
+# Meow
+# Woof
+
+🧰 8. Abstraction (with abc module)
+
+Forcing subclasses to implement certain methods.
+
+from abc import ABC, abstractmethod
+
+class Shape(ABC):
+    @abstractmethod
+    def area(self):
+        pass
+
+class Circle(Shape):
+    def __init__(self, radius):
+        self.radius = radius
+
+    def area(self):
+        return 3.14 * self.radius * self.radius
+
+c = Circle(5)
+print(c.area())  # Output: 78.5
+
+🧱 9. Multiple Inheritance
+class A:
+    def method_A(self):
+        print("A")
+
+class B:
+    def method_B(self):
+        print("B")
+
+class C(A, B):
+    def method_C(self):
+        print("C")
+
+obj = C()
+obj.method_A()  # Output: A
+obj.method_B()  # Output: B
+obj.method_C()  # Output: C
+
+🧩 10. __str__ and __repr__ (Magic / Dunder Methods)
+class Book:
+    def __init__(self, title, author):
+        self.title = title
+        self.author = author
+
+    def __str__(self):
+        return f"'{self.title}' by {self.author}"
+
+b = Book("1984", "George Orwell")
+print(b)  # Output: '1984' by George Orwell
+
+🪄 11. Operator Overloading
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __add__(self, other):
+        return Point(self.x + other.x, self.y + other.y)
+
+    def __str__(self):
+        return f"({self.x}, {self.y})"
+
+p1 = Point(2, 3)
+p2 = Point(4, 5)
+print(p1 + p2)  # Output: (6, 8)
